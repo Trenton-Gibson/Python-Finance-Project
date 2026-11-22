@@ -168,7 +168,7 @@ if os.path.isfile(DIR_PATH):
 				TransactionAmount = round(TransactionAmount, 2)
 				TransactionAmount = abs(TransactionAmount)
 				if ExpenditureType == BudgetExpenditureTypes.INCOME:
-					BudgetAmount=float(GetBudgetInfo(ChosenBudget)[0][3])
+					BudgetAmount=float(GetBudgetInfo(ChosenBudget)[0][1])
 					# If the expenditure type is income and there is no
 					# chosen budget, then trigger an exception by dividing
 					# zero.
@@ -204,22 +204,26 @@ if os.path.isfile(DIR_PATH):
 					LogicalAccountID,LogicalAccountCurrentBalance=GetAccountIDAndBalance(LogicalAccountName,"Logical")
 					BudgetAllocationType=item[3]
 					BudgetAllocationAmount=float(item[4])
+					IndividualTransactionAmount=0
 					if BudgetAllocationType==BudgetAllocationTypes.FIXED:
+						IndividualTransactionAmount=BudgetAllocationAmount
 						TotalAmountAllocated+=BudgetAllocationAmount
 						TotalAmountAllocated=round(TotalAmountAllocated,2)
 						LogicalAccountNewBalance=LogicalAccountCurrentBalance+BudgetAllocationAmount
 						LogicalAccountNewBalance=round(LogicalAccountNewBalance,2)
 					elif BudgetAllocationType==BudgetAllocationTypes.PERCENTAGE:
+						IndividualTransactionAmount=(float(BudgetAllocationAmount)/100*TransactionAmount)
 						TotalAmountAllocated+=(float(BudgetAllocationAmount)/100*TransactionAmount)
 						LogicalAccountNewBalance=LogicalAccountCurrentBalance+(float(BudgetAllocationAmount)/100*TransactionAmount)
 						LogicalAccountNewBalance=round(LogicalAccountNewBalance,2)
 					elif BudgetAllocationType==BudgetAllocationTypes.REMAINDER:
+						IndividualTransactionAmount=(abs(TransactionAmount-TotalAmountAllocated)/RemainderItemCount)
 						LogicalAccountNewBalance=LogicalAccountCurrentBalance+(abs(TransactionAmount-TotalAmountAllocated)/RemainderItemCount)
 						LogicalAccountNewBalance=round(LogicalAccountNewBalance,2)
 					#Add transaction info into database
 					cur.execute('''INSERT INTO 'Transaction'(RealAccountID,LogicalAccountID,Date_Of_Transaction,Money_Transferred,
 					Real_Account_Previous_Balance, Real_Account_New_Balance,Logical_Account_Previous_Balance,Logical_Account_New_Balance,
-					Transaction_Type) VALUES(?,?,?,?,?,?,?,?,?)''' ,(RealAccountID,LogicalAccountID,TransactionDate,BudgetAllocationAmount,
+					Transaction_Type) VALUES(?,?,?,?,?,?,?,?,?)''' ,(RealAccountID,LogicalAccountID,TransactionDate,IndividualTransactionAmount,
 					RealAccountCurrentBalance,RealAccountNewBalance, LogicalAccountCurrentBalance,LogicalAccountNewBalance,TransactionDescription))
 					#commit the data
 					conn.commit()
