@@ -239,7 +239,7 @@ if os.path.isfile(DIR_PATH):
 				LogicalAccountNewBalance=LogicalAccountCurrentBalance+TransactionAmount
 				LogicalAccountNewBalance=round(LogicalAccountNewBalance,2)
 				# Trigger an exception if the new balance would be negative
-				if RealAccountNewBalance<0 or LogicalAccountNewBalance<0:
+				if (RealAccountNewBalance<0 or LogicalAccountNewBalance<0) and not "Credit Card" in RealAccount:
 					TriggerException=1/0
 				#Add transaction info into database
 				cur.execute('''INSERT INTO 'Transaction'(RealAccountID,LogicalAccountID,Date_Of_Transaction,Money_Transferred,
