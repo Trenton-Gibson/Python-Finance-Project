@@ -1,3 +1,7 @@
 {
+  "textFontFamily": "",
+  "theme": "obsidian",
+  "cssTheme": "Minimal",
+  "accentColor": "#8900fa",
   "showRibbon": true
 }

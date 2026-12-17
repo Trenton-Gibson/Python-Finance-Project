@@ -305,7 +305,7 @@ if os.path.isfile(DIR_PATH):
 				Real_Account.Real_Account_Type,'Transaction'.Real_Account_Previous_Balance,'Transaction'.Real_Account_New_Balance,
 				Logical_Account.Logical_Account_Type,'Transaction'.Logical_Account_Previous_Balance,'Transaction'.Logical_Account_New_Balance
 				FROM Real_Account INNER JOIN 'Transaction' ON Real_Account.RealAccountID= 'Transaction'.RealAccountID INNER JOIN Logical_Account
-				ON Logical_Account.LogicalAccountID = 'Transaction'.LogicalAccountID''')
+				ON Logical_Account.LogicalAccountID = 'Transaction'.LogicalAccountID ORDER BY 'Transaction'.Date_Of_Transaction DESC''')
 				AccountTransactionHistory=cur.fetchall()
 			#get transaction history of account specified by argument
 			else:
@@ -325,7 +325,7 @@ if os.path.isfile(DIR_PATH):
 						Real_Account.Real_Account_Type,'Transaction'.Real_Account_Previous_Balance,'Transaction'.Real_Account_New_Balance,
 						Logical_Account.Logical_Account_Type,'Transaction'.Logical_Account_Previous_Balance,'Transaction'.Logical_Account_New_Balance
 						FROM Real_Account INNER JOIN 'Transaction' ON Real_Account.RealAccountID= 'Transaction'.RealAccountID INNER JOIN Logical_Account
-						ON Logical_Account.LogicalAccountID = 'Transaction'.LogicalAccountID WHERE Real_Account_Type=?''', (account,))
+						ON Logical_Account.LogicalAccountID = 'Transaction'.LogicalAccountID WHERE Real_Account_Type=? ORDER BY 'Transaction'.Date_Of_Transaction DESC''', (account,))
 						Transactions=cur.fetchall()
 						for transaction in Transactions:
 							AccountTransactionHistory.append(transaction)
@@ -335,7 +335,7 @@ if os.path.isfile(DIR_PATH):
 						Real_Account.Real_Account_Type,'Transaction'.Real_Account_Previous_Balance,'Transaction'.Real_Account_New_Balance,
 						Logical_Account.Logical_Account_Type,'Transaction'.Logical_Account_Previous_Balance,'Transaction'.Logical_Account_New_Balance
 						FROM Real_Account INNER JOIN 'Transaction' ON Real_Account.RealAccountID= 'Transaction'.RealAccountID INNER JOIN Logical_Account
-						ON Logical_Account.LogicalAccountID = 'Transaction'.LogicalAccountID WHERE Logical_Account_Type=?''', (account,))
+						ON Logical_Account.LogicalAccountID = 'Transaction'.LogicalAccountID WHERE Logical_Account_Type=? ORDER BY 'Transaction'.Date_Of_Transaction DESC''', (account,))
 						Transactions=cur.fetchall()
 						for transaction in Transactions:
 							AccountTransactionHistory.append(transaction)

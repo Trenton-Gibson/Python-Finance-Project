@@ -423,7 +423,7 @@ class FinanceGUI:
 	# Additional Methods
 	#Handles Typical transactions.Is called by Handle Account Frame Widgets.
 	def TransDataAndTransCommit(self):
-		# try:
+		try:
 			# Get data for Transaction
 			RealAccount=self.RealAccountDropdown.get()
 			LogicalAccount=self.LogicalAccountDropdown.get()
@@ -437,7 +437,8 @@ class FinanceGUI:
 			TransactionDescription=self.TransactionTypeEntry.get()
 			#If any of the entries are unpopulated or aren't within the proper date range, it sends an error message and the core code isn't executed
 			if ExpenditureType=='' or TransactionAmount =='' or TransactionDescription == '' \
-			or Month=='' or Year==''or Day=='' or int(Month) > 12 or int(Month)<1 or int(Day)<0 or int(Day)>31 or int(Year) < 2026  :
+			or Month=='' or Year==''or Day=='' or len(Day)!=2 or len(Month)!=2 or \
+			int(Month) > 12 or int(Month)<1 or int(Day)<0 or int(Day)>31 or int(Year) < 2026:
 				# Create an error message variable
 				self.ErrorMessage = 'Error! Follow the directions and please try again.'
 				# Display the error message in an info dialog box.
@@ -458,11 +459,11 @@ class FinanceGUI:
 				self.DayofTransEntry.delete(0,END)
 				self.YearofTransEntry.delete(0,END)
 				TransactionDescription=self.TransactionTypeEntry.delete(0,END)
-		# except:
-		# 	#Create an error message variable
-		# 	self.ErrorMessage ='Error! Follow the directions and please try again.'
-		# 	#Display the error message in an info dialog box.
-		# 	tk.messagebox.showinfo('Error!', self.ErrorMessage)
+		except:
+			#Create an error message variable
+			self.ErrorMessage ='Error! Follow the directions and please try again.'
+			#Display the error message in an info dialog box.
+			tk.messagebox.showinfo('Error!', self.ErrorMessage)
 
 			
 	#Creates a new account
@@ -562,9 +563,15 @@ class FinanceGUI:
 			TransferAmount=self.TransferAmountField.get()
 			TransferDescription=self.TransferDescriptionField.get()
 			TransferDate=self.TransferDateField.get()
+			TransferDateInfo=TransferDate.split("-", 3)
+			TransferYear=int(TransferDateInfo[2])
+			TransferMonth=TransferDateInfo[0]
+			TransferDay=TransferDateInfo[1]
 			#if any of the values are empty then an error message will pop up and the core code will not execute
 			if ExpendingAccount == '' or RecipientAccount == '' or TransferAmount==TransferAmount.isalpha()\
-			or TransferAmount=='' or TransferDescription=='' or TransferDate=='':
+			or TransferAmount=='' or TransferDescription=='' or TransferDate=='' or len(TransferDay)!=2 or len(TransferMonth)!=2 or TransferYear<=2026:
+				print(ExpendingAccount == '' or RecipientAccount == '' or TransferAmount==TransferAmount.isalpha())
+				print(TransferAmount=='' or TransferDescription=='' or TransferDate=='' or len(TransferDay)!=2 or len(TransferMonth)!=2 or TransferYear>=2026)
 				# Create an error message variable
 				self.ErrorMessage = 'Error! Follow the directions and please try again.'
 				# Display the error message in an info dialog box.

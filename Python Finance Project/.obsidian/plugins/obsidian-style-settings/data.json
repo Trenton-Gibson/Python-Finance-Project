@@ -1,0 +1,11 @@
+{
+  "minimal-style@@tx1@@dark": "#6100AE",
+  "minimal-style@@bg3@@dark": "#0A0919",
+  "minimal-style@@ui1@@dark": "#4B4B4B",
+  "minimal-style@@ui2@@dark": "#4B4B4B",
+  "minimal-style@@ui3@@dark": "#4B4B4B",
+  "minimal-style@@base@@dark": "#0D0C0C",
+  "minimal-style@@color-red@@dark": "#FFFFFF",
+  "minimal-style@@color-orange@@dark": "#A201FF",
+  "minimal-style@@pdf-invert-dark": false
+}
